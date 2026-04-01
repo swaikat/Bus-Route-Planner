@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
+import { Link } from "wouter";
 
 export default function Home() {
   const [buses, setBuses] = useState([]);
@@ -228,7 +229,10 @@ export default function Home() {
                       <div className="text-sm">
                         <span className="font-medium text-secondary">{bus.seatsAvailable}</span> seats left
                       </div>
-                      <button className="px-4 py-2 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground font-medium rounded-lg transition-colors text-sm">
+                      <button 
+                        onClick={() => window.location.href = `/book/${bus.id}`}
+                        className="px-4 py-2 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground font-medium rounded-lg transition-colors text-sm cursor-pointer"
+                      >
                         Select Seats
                       </button>
                     </div>
