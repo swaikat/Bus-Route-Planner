@@ -23,7 +23,7 @@ export default function SignUp() {
         <div className="bg-card p-8 rounded-2xl shadow-xl border border-border w-full max-w-md">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold mb-2">Create Account</h1>
-            <p className="text-muted-foreground">Join Voyage for seamless bus booking</p>
+            <p className="text-muted-foreground">Join Travelex for seamless bus booking</p>
           </div>
           
           <form onSubmit={handleSignUp} className="space-y-4">

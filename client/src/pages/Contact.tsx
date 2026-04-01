@@ -54,7 +54,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Email Us</p>
-                  <p className="font-bold text-foreground">support@voyage.com</p>
+                  <p className="font-bold text-foreground">support@travelex.com</p>
                 </div>
               </div>
             </div>

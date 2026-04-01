@@ -15,10 +15,10 @@ export default function About() {
               <Bus size={40} />
             </div>
             <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-6">
-              Redefining Travel with <span className="text-secondary">Voyage</span>
+              Redefining Travel with <span className="text-secondary">Travelex</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              We believe that the journey should be as enjoyable as the destination. Voyage is committed to providing safe, comfortable, and reliable bus transportation across the country.
+              We believe that the journey should be as enjoyable as the destination. Travelex is committed to providing safe, comfortable, and reliable bus transportation across the country.
             </p>
           </div>
         </section>

@@ -29,7 +29,7 @@ export default function BusBooking() {
     const dummyBuses = [
       {
         id: 1,
-        name: "Voyage Express",
+        name: "Travelex Express",
         type: "AC Sleeper (2+1)",
         departure: "08:00 PM",
         arrival: "06:00 AM",

@@ -27,7 +27,7 @@ export default function Bookings() {
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(24);
     doc.setFont("helvetica", "bold");
-    doc.text("VOYAGE", 14, 25);
+    doc.text("TRAVELEX", 14, 25);
     
     doc.setFontSize(10);
     doc.setFont("helvetica", "normal");
@@ -77,7 +77,7 @@ export default function Bookings() {
     doc.text("2. This e-ticket is valid only with a government-issued photo ID.", 14, finalY + 10);
     doc.text("3. Baggage allowance is 15kg per passenger.", 14, finalY + 15);
 
-    doc.save(`Voyage_Ticket_${booking.id}.pdf`);
+    doc.save(`Travelex_Ticket_${booking.id}.pdf`);
   };
 
   return (

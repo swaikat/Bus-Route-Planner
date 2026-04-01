@@ -45,7 +45,7 @@ export default function Navbar() {
               <Bus size={24} />
             </div>
             <span className={`text-2xl font-bold tracking-tight ${isScrolled ? 'text-foreground' : 'text-white drop-shadow-md'}`}>
-              Voyage
+              Travelex
             </span>
           </a>
         </Link>

@@ -9,7 +9,7 @@ export default function Home() {
     const dummyBuses = [
       {
         id: 1,
-        name: "Voyage Express",
+        name: "Travelex Express",
         type: "AC Sleeper (2+1)",
         departure: "08:00 PM",
         arrival: "06:00 AM",
@@ -23,7 +23,7 @@ export default function Home() {
       },
       {
         id: 2,
-        name: "CityLink Prime",
+        name: "desh travels",
         type: "Non-AC Seater (2+2)",
         departure: "02:30 PM",
         arrival: "07:45 PM",
@@ -37,7 +37,7 @@ export default function Home() {
       },
       {
         id: 3,
-        name: "NightRider Luxe",
+        name: "Nahin delux",
         type: "Volvo AC Semi-Sleeper",
         departure: "10:15 PM",
         arrival: "07:30 AM",
@@ -51,7 +51,7 @@ export default function Home() {
       },
       {
         id: 4,
-        name: "Sunrise Connect",
+        name: "city prime",
         type: "AC Seater (2+2)",
         departure: "06:00 AM",
         arrival: "11:30 AM",
@@ -90,7 +90,7 @@ export default function Home() {
               <span className="text-secondary">Perfected.</span>
             </h1>
             <p className="text-lg lg:text-xl text-white/90 mb-10 max-w-2xl font-light drop-shadow-md">
-              Experience the comfort of modern travel with Voyage. Book your next bus ticket in seconds with our seamless platform.
+              Experience the comfort of modern travel with Travelex. Book your next bus ticket in seconds with our seamless platform.
             </p>
           </div>
           

@@ -7,7 +7,7 @@ export default function Admin() {
   const [buses, setBuses] = useState([
     {
       id: 1,
-      name: "Voyage Express",
+      name: "Travelex Express",
       type: "AC Sleeper (2+1)",
       departure: "08:00 PM",
       arrival: "06:00 AM",
@@ -19,7 +19,7 @@ export default function Admin() {
     },
     {
       id: 2,
-      name: "CityLink Prime",
+      name: "desh travels",
       type: "Non-AC Seater (2+2)",
       departure: "02:30 PM",
       arrival: "07:45 PM",
