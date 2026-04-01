@@ -3,6 +3,9 @@ import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { useLocation, useRoute } from "wouter";
 import { format } from "date-fns";
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
+import { Download } from "lucide-react";
 
 // Dummy data for bus seats
 const TOTAL_SEATS = 36;
@@ -22,6 +25,8 @@ export default function BusBooking() {
   const [passengerPhone, setPassengerPhone] = useState("");
 
   const [busDetails, setBusDetails] = useState<any>(null);
+  const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [currentBooking, setCurrentBooking] = useState<any>(null);
 
   useEffect(() => {
     // In a real app, fetch this from backend based on busId
@@ -146,8 +151,74 @@ export default function BusBooking() {
     const existingBookings = JSON.parse(localStorage.getItem('voyage_bookings') || '[]');
     localStorage.setItem('voyage_bookings', JSON.stringify([newBooking, ...existingBookings]));
 
-    // Redirect to success/bookings page
-    setLocation('/bookings');
+    setCurrentBooking(newBooking);
+    setBookingSuccess(true);
+  };
+
+  const downloadTicket = () => {
+    if (!currentBooking) return;
+    const booking = currentBooking;
+    
+    const doc = new jsPDF();
+    
+    // Add Logo / Header
+    doc.setFillColor(30, 64, 175); // Primary color
+    doc.rect(0, 0, 210, 40, "F");
+    
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(24);
+    doc.setFont("helvetica", "bold");
+    doc.text("TRAVELEX", 14, 25);
+    
+    doc.setFontSize(10);
+    doc.setFont("helvetica", "normal");
+    doc.text("E-Ticket / Boarding Pass", 150, 25);
+
+    // Passenger Details
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(12);
+    doc.setFont("helvetica", "bold");
+    doc.text("Passenger Name:", 14, 55);
+    doc.setFont("helvetica", "normal");
+    doc.text(booking.passengerName, 55, 55);
+    
+    doc.setFont("helvetica", "bold");
+    doc.text("Ticket PNR:", 120, 55);
+    doc.setFont("helvetica", "normal");
+    doc.text(booking.id, 150, 55);
+
+    // Journey Details Table
+    autoTable(doc, {
+      startY: 70,
+      head: [["From", "To", "Date", "Departure"]],
+      body: [
+        [booking.from, booking.to, booking.date, booking.departure],
+      ],
+      theme: 'grid',
+      headStyles: { fillColor: [30, 64, 175] },
+    });
+
+    // Bus Details Table
+    autoTable(doc, {
+      startY: (doc as any).lastAutoTable.finalY + 10,
+      head: [["Bus Operator", "Seat Number(s)", "Status"]],
+      body: [
+        [booking.busName, booking.seats.join(", "), booking.status],
+      ],
+      theme: 'grid',
+      headStyles: { fillColor: [30, 64, 175] },
+    });
+
+    // Terms
+    doc.setFontSize(8);
+    doc.setTextColor(100, 100, 100);
+    const finalY = (doc as any).lastAutoTable.finalY + 20;
+    doc.text("Terms & Conditions:", 14, finalY);
+    doc.text("1. Please arrive at the boarding point 15 minutes before departure.", 14, finalY + 5);
+    doc.text("2. This e-ticket is valid only with a government-issued photo ID.", 14, finalY + 10);
+    doc.text("3. Baggage allowance is 15kg per passenger.", 14, finalY + 15);
+
+    doc.save(`Travelex_Ticket_${booking.id}.pdf`);
   };
 
   if (!busDetails) return null;
@@ -360,7 +431,7 @@ export default function BusBooking() {
                 </div>
               )}
 
-              {step === 3 && (
+              {step === 3 && !bookingSuccess && (
                 <div className="flex gap-3">
                   <Button variant="outline" className="w-1/3 py-6" onClick={() => setStep(2)}>Back</Button>
                   <Button 
@@ -370,6 +441,36 @@ export default function BusBooking() {
                     Pay ৳{(selectedSeats.length * busDetails.price + selectedSeats.length * 5).toFixed(2)}
                   </Button>
                 </div>
+              )}
+
+              {bookingSuccess && (
+                 <div className="space-y-4 animate-in fade-in zoom-in duration-500">
+                    <div className="p-4 bg-green-50 text-green-700 rounded-xl border border-green-200 text-center">
+                      <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                      </div>
+                      <h4 className="font-bold text-lg mb-1">Booking Confirmed!</h4>
+                      <p className="text-sm">Your PNR is: <span className="font-mono font-bold">{currentBooking?.id}</span></p>
+                    </div>
+                    
+                    <Button 
+                      className="w-full py-6 flex gap-2"
+                      onClick={downloadTicket}
+                    >
+                      <Download size={18} />
+                      Download E-Ticket
+                    </Button>
+                    
+                    <Button 
+                      variant="outline"
+                      className="w-full py-6"
+                      onClick={() => setLocation('/bookings')}
+                    >
+                      View All My Bookings
+                    </Button>
+                 </div>
               )}
 
             </div>
