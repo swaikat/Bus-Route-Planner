@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "9VYA0TZYOqMeljLUa1HCI"
+uri = "file://client/public/images/hero-bus.png"
+type = "image"
+title = "Modern bus on a highway"
+
+[[generated]]
+id = "X9oQEz4giu49Y_c2r33op"
+uri = "file://client/public/images/bus-interior.png"
+type = "image"
+title = "Bus interior comfortable seats"
+
+[[generated]]
+id = "0Yr9A1QXpd3zFvkMRJidm"
+uri = "file://client/public/images/abstract-bg.png"
+type = "image"
+title = "Abstract orange and blue background"
