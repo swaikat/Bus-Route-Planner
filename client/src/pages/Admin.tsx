@@ -12,9 +12,9 @@ export default function Admin() {
       departure: "20:00",
       arrival: "06:00",
       duration: "10h 00m",
-      from: "New York",
-      to: "Washington DC",
-      price: 45.0,
+      from: "Dhaka",
+      to: "Chittagong",
+      price: 1200,
       seatsAvailable: 12,
     },
     {
@@ -24,9 +24,9 @@ export default function Admin() {
       departure: "14:30",
       arrival: "19:45",
       duration: "05h 15m",
-      from: "New York",
-      to: "Boston",
-      price: 28.5,
+      from: "Sylhet",
+      to: "Dhaka",
+      price: 650,
       seatsAvailable: 24,
     }
   ]);
@@ -88,7 +88,7 @@ export default function Admin() {
             </div>
             <div>
               <p className="text-sm font-medium text-muted-foreground">Today's Revenue</p>
-              <h3 className="text-2xl font-bold">$1,245.00</h3>
+              <h3 className="text-2xl font-bold">৳1,24,500</h3>
             </div>
           </div>
         </div>
@@ -144,7 +144,7 @@ export default function Admin() {
                       <div className="text-xs text-muted-foreground">{bus.duration}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="font-bold">${bus.price.toFixed(2)}</div>
+                      <div className="font-bold">৳{bus.price.toFixed(2)}</div>
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-2">

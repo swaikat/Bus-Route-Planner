@@ -163,7 +163,7 @@ export default function Bookings() {
                 <div className="bg-muted/10 p-6 border-t md:border-t-0 md:border-l border-border flex flex-col justify-center items-center text-center min-w-[200px]">
                    <div className="mb-6">
                      <span className="text-muted-foreground text-sm block mb-1">Total Amount</span>
-                     <span className="text-3xl font-bold text-primary">${booking.totalAmount.toFixed(2)}</span>
+                     <span className="text-3xl font-bold text-primary">৳{booking.totalAmount.toFixed(2)}</span>
                    </div>
                    
                    <Button 

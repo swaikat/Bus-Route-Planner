@@ -34,9 +34,9 @@ export default function BusBooking() {
         departure: "20:00",
         arrival: "06:00",
         duration: "10h 00m",
-        from: "New York",
-        to: "Washington DC",
-        price: 45.0,
+        from: "Dhaka",
+        to: "Chittagong",
+        price: 1200,
       },
     ];
     setBusDetails(dummyBuses[0]);
@@ -193,7 +193,7 @@ export default function BusBooking() {
                    <p className="text-muted-foreground">{busDetails.type}</p>
                  </div>
                  <div className="text-right">
-                   <p className="text-2xl font-bold text-primary">${busDetails.price}</p>
+                   <p className="text-2xl font-bold text-primary">৳{busDetails.price}</p>
                    <p className="text-xs text-muted-foreground">per seat</p>
                  </div>
                </div>
@@ -322,18 +322,18 @@ export default function BusBooking() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Base Fare ({selectedSeats.length}x)</span>
-                  <span className="font-medium">${(selectedSeats.length * busDetails.price).toFixed(2)}</span>
+                  <span className="font-medium">৳{(selectedSeats.length * busDetails.price).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Taxes & Fees</span>
-                  <span className="font-medium">${(selectedSeats.length * 5).toFixed(2)}</span>
+                  <span className="font-medium">৳{(selectedSeats.length * 5).toFixed(2)}</span>
                 </div>
               </div>
               
               <div className="flex justify-between items-center py-4 border-t border-b mb-6">
                 <span className="font-bold text-lg">Total Amount</span>
                 <span className="font-bold text-2xl text-primary">
-                  ${(selectedSeats.length * busDetails.price + selectedSeats.length * 5).toFixed(2)}
+                  ৳{(selectedSeats.length * busDetails.price + selectedSeats.length * 5).toFixed(2)}
                 </span>
               </div>
 
@@ -367,7 +367,7 @@ export default function BusBooking() {
                     className="w-2/3 py-6 bg-secondary hover:bg-secondary/90 text-secondary-foreground"
                     onClick={handlePayment}
                   >
-                    Pay ${(selectedSeats.length * busDetails.price + selectedSeats.length * 5).toFixed(2)}
+                    Pay ৳{(selectedSeats.length * busDetails.price + selectedSeats.length * 5).toFixed(2)}
                   </Button>
                 </div>
               )}

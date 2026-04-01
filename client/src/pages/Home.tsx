@@ -14,9 +14,9 @@ export default function Home() {
         departure: "20:00",
         arrival: "06:00",
         duration: "10h 00m",
-        from: "New York",
-        to: "Washington DC",
-        price: 45.0,
+        from: "Dhaka",
+        to: "Chittagong",
+        price: 1200,
         seatsAvailable: 12,
         rating: 4.8,
         reviews: 124,
@@ -28,9 +28,9 @@ export default function Home() {
         departure: "14:30",
         arrival: "19:45",
         duration: "05h 15m",
-        from: "New York",
-        to: "Boston",
-        price: 28.5,
+        from: "Sylhet",
+        to: "Dhaka",
+        price: 650,
         seatsAvailable: 24,
         rating: 4.2,
         reviews: 89,
@@ -42,9 +42,9 @@ export default function Home() {
         departure: "22:15",
         arrival: "07:30",
         duration: "09h 15m",
-        from: "Chicago",
-        to: "Philadelphia",
-        price: 55.0,
+        from: "Khulna",
+        to: "Dhaka",
+        price: 1500,
         seatsAvailable: 8,
         rating: 4.9,
         reviews: 210,
@@ -56,9 +56,9 @@ export default function Home() {
         departure: "06:00",
         arrival: "11:30",
         duration: "05h 30m",
-        from: "Los Angeles",
-        to: "Detroit",
-        price: 35.0,
+        from: "Barisal",
+        to: "Dhaka",
+        price: 800,
         seatsAvailable: 30,
         rating: 4.5,
         reviews: 156,
@@ -221,7 +221,7 @@ export default function Home() {
                  <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
                       <h3 className="font-bold text-lg text-foreground mb-1 group-hover:text-primary transition-colors">{bus.name}</h3>
-                      <p className="text-sm text-muted-foreground mb-4">Starts from <span className="font-semibold text-foreground">${bus.price}</span></p>
+                      <p className="text-sm text-muted-foreground mb-4">Starts from <span className="font-semibold text-foreground">৳{bus.price}</span></p>
                     </div>
                     
                     <div className="flex items-center justify-between pt-4 border-t border-border/50">
